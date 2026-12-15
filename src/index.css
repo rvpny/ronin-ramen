@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Anton", "Arial Narrow", sans-serif;
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+
+  --color-bone: #F6F1E7;
+  --color-ink: #17120D;
+  --color-vermilion: #C8401F;
+  --color-vermilion-dark: #A33014;
+  --color-ember: #E4762E;
+  --color-broth: #2A211A;
+  --color-hairline: #DCD1BF;
+  --color-muted: #6E6154;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+  html, body {
+    font-family: var(--font-sans);
+    background-color: var(--color-bone);
+    color: var(--color-ink);
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-vermilion);
+    color: var(--color-bone);
+  }
+}
+
+/* Steam rising from the bowl */
+@keyframes steam {
+  0%   { transform: translateY(8px) scaleX(1); opacity: 0; }
+  30%  { opacity: .9; }
+  100% { transform: translateY(-26px) scaleX(1.6); opacity: 0; }
+}
+.steam path { animation: steam 3.6s ease-out infinite; transform-origin: center bottom; }
+.steam path:nth-child(2) { animation-delay: 1.2s; }
+.steam path:nth-child(3) { animation-delay: 2.4s; }
+
+/* Section entrance */
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal { animation: riseIn .6s ease-out both; }
+.reveal-late { animation: riseIn .6s ease-out .15s both; }
+.reveal-latest { animation: riseIn .6s ease-out .3s both; }
+
+/* Marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
